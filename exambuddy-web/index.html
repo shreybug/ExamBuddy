@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ExamBuddy</title>
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/shreybug/ExamBuddy/main/logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #28282B;
+        }
+        .iframe-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 42px);
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="iframe-wrapper">
+        <iframe 
+            src="https://exambuddy-prep.streamlit.app/?embed=true" 
+            allow="camera; microphone; clipboard-read; clipboard-write;"
+        ></iframe>
+    </div>
+</body>
+</html>
