@@ -89,26 +89,18 @@ st.markdown(
         margin-bottom: 18px;
         background: rgba(32, 32, 35, 0.88);
         backdrop-filter: blur(10px);
-        border: 1.5px solid #3E3E44;
+        border: 1.5px solid #4B5563;
         border-radius: 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .nav-brand {
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 1.25rem;
+        font-size: 1.35rem;
         font-weight: 800;
         color: #FFFFFF;
         letter-spacing: -0.3px;
-    }
-    .nav-mode-pill {
-        font-size: 0.78rem !important;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: rgba(255, 87, 34, 0.18);
-        color: #FF8A65;
-        border: 1px solid rgba(255, 112, 67, 0.5);
     }
 
     /* Extra-Large Selected Subject Header */
@@ -154,14 +146,8 @@ st.markdown(
     }
 
     /* Glassmorphic Login Card */
-    .login-card {
-        background: rgba(40, 40, 43, 0.95);
-        border: 2px solid #FF7043;
-        border-radius: 16px;
-        padding: 28px;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 112, 67, 0.2);
-        width: 100%;
-        max-width: 440px;
+    .login-card-header {
+        margin-bottom: 16px;
     }
 
     /* Migration Banner */
@@ -177,15 +163,16 @@ st.markdown(
     .interactive-card {
         background-color: rgba(50, 50, 54, 0.85);
         backdrop-filter: blur(8px);
-        border: 2px solid #3F3F46;
+        border: 2px solid #4B5563;
         border-radius: 14px;
         padding: 20px 24px;
         margin-bottom: 18px;
-        transition: all 0.25s ease;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .interactive-card:hover {
-        border-color: #FF7043;
-        box-shadow: 0 4px 20px rgba(255, 112, 67, 0.25);
+    .interactive-card:hover,
+    .interactive-card:focus-within {
+        border-color: #9CA3AF;
+        box-shadow: 0 4px 20px rgba(156, 163, 175, 0.2);
     }
 
     /* Status Badges */
@@ -193,9 +180,9 @@ st.markdown(
         display: inline-block;
         padding: 6px 14px;
         border-radius: 20px;
-        background-color: rgba(255, 87, 34, 0.25);
-        color: #FF8A65;
-        border: 1.5px solid #FF7043;
+        background-color: rgba(156, 163, 175, 0.2);
+        color: #F3F4F6;
+        border: 1.5px solid #9CA3AF;
         font-size: 0.95rem !important;
         font-weight: 700;
     }
@@ -206,9 +193,15 @@ st.markdown(
         border-radius: 20px;
         background-color: rgba(255, 255, 255, 0.08);
         color: #BDBDBD;
-        border: 1.5px solid #4E4E54;
+        border: 1.5px solid #4B5563;
         font-size: 0.95rem !important;
         font-weight: 600;
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .status-badge-inactive:hover,
+    .status-badge-inactive:focus-visible {
+        border-color: #9CA3AF;
+        color: #E5E7EB;
     }
 
     /* Streamlit Tabs */
@@ -218,75 +211,134 @@ st.markdown(
         backdrop-filter: blur(6px);
         padding: 10px;
         border-radius: 12px;
-        border: 1.5px solid #3E3E44;
+        border: 1.5px solid #4B5563;
+        transition: border-color 0.2s ease;
     }
-    .stTabs [data-baseweb="tab"] {
-        border-radius: 8px;
+    .stTabs [data-baseweb="tab"],
+    .stTabs [data-testid="stTab"] {
+        border-radius: 8px !important;
         color: #FFE0B2 !important;
-        padding: 10px 20px;
+        padding: 8px 18px !important;
         font-size: 1.1rem !important;
         font-weight: 700;
+        transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stTabs [data-baseweb="tab"]:focus-visible,
+    .stTabs [data-testid="stTab"]:focus-visible {
+        outline: 2px solid #9CA3AF !important;
+        outline-offset: 2px;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #FF5722 !important;
-        color: #FFFFFF !important;
-        box-shadow: 0 0 15px rgba(255, 87, 34, 0.4);
+        background-color: #9CA3AF !important;
+        color: #111827 !important;
+        border: 1px solid #9CA3AF !important;
+        box-shadow: 0 0 12px rgba(156, 163, 175, 0.35);
+    }
+    .stTabs [aria-selected="true"] p,
+    .stTabs [aria-selected="true"] span {
+        color: #111827 !important;
+    }
+    .stTabs [data-baseweb="tab-highlight"],
+    .stTabs .react-aria-SelectionIndicator,
+    .stTabs [data-testid="stTab"] .react-aria-SelectionIndicator {
+        background-color: #9CA3AF !important;
+        background: #9CA3AF !important;
     }
 
-    /* Buttons with Orange Highlights */
-    .stButton>button {
+    /* Bordered Action & Download Buttons */
+    .stButton>button,
+    .stDownloadButton>button {
         background: rgba(52, 52, 56, 0.9) !important;
         color: #FFFFFF !important;
-        border: 1.5px solid #FF7043 !important;
+        border: 1.5px solid #4B5563 !important;
         border-radius: 10px !important;
         padding: 0.6rem 1.2rem !important;
         font-size: 1.08rem !important;
         font-weight: 650 !important;
-        transition: all 0.2s ease;
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
-    .stButton>button:hover {
-        background: #FF5722 !important;
-        border-color: #FF8A65 !important;
+    .stButton>button:hover,
+    .stDownloadButton>button:hover {
+        background: rgba(75, 85, 99, 0.45) !important;
+        border-color: #9CA3AF !important;
         color: #FFFFFF !important;
-        box-shadow: 0 0 18px rgba(255, 87, 34, 0.5);
+        box-shadow: 0 0 14px rgba(156, 163, 175, 0.25) !important;
+    }
+    .stButton>button:focus,
+    .stButton>button:focus-visible,
+    .stDownloadButton>button:focus,
+    .stDownloadButton>button:focus-visible {
+        border-color: #9CA3AF !important;
+        box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.35) !important;
+        outline: none !important;
     }
 
-    /* Text Inputs & Selectboxes */
-    .stTextInput>div>div>input, .stSelectbox>div>div {
+    /* Text Inputs, Selectboxes & Sidebar Containers */
+    .stTextInput>div>div>input,
+    .stSelectbox>div>div,
+    [data-testid="stFileUploaderDropzone"],
+    [data-testid="stExpander"] details {
         background-color: rgba(31, 31, 34, 0.9) !important;
-        border: 1.5px solid #FF8A65 !important;
+        border: 1.5px solid #4B5563 !important;
         color: #FFFFFF !important;
         border-radius: 10px !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stTextInput>div>div>input,
+    .stSelectbox>div>div {
         font-size: 1.1rem !important;
         padding: 10px !important;
     }
-    .stTextInput>div>div>input:focus {
-        border-color: #FF5722 !important;
-        box-shadow: 0 0 10px rgba(255, 87, 34, 0.4) !important;
+    .stTextInput>div>div>input:hover,
+    .stSelectbox>div>div:hover,
+    [data-testid="stFileUploaderDropzone"]:hover,
+    [data-testid="stExpander"] details:hover,
+    .stTextInput>div>div>input:focus,
+    .stTextInput>div>div>input:focus-visible,
+    .stSelectbox>div>div:focus-within,
+    [data-testid="stFileUploaderDropzone"]:focus-within,
+    [data-testid="stExpander"] details:focus-within {
+        border-color: #9CA3AF !important;
+        box-shadow: 0 0 10px rgba(156, 163, 175, 0.25) !important;
+        outline: none !important;
     }
 
     /* Chat Messages */
     [data-testid="stChatMessage"] {
         background-color: rgba(49, 49, 54, 0.88) !important;
         backdrop-filter: blur(8px);
-        border: 1.5px solid #43434A !important;
+        border: 1.5px solid #4B5563 !important;
         border-radius: 14px !important;
         padding: 16px !important;
         margin-bottom: 16px !important;
         font-size: 1.15rem !important;
+        transition: border-color 0.2s ease;
     }
 
     /* Chat Input Terminal */
-    [data-testid="stChatInput"] {
+    [data-testid="stChatInput"],
+    [data-testid="stChatInput"] > div {
         background-color: rgba(30, 30, 33, 0.95) !important;
         backdrop-filter: blur(10px);
-        border: 2px solid #FF7043 !important;
+        border: 1.5px solid #4B5563 !important;
         border-radius: 12px !important;
-        box-shadow: 0 0 15px rgba(255, 112, 67, 0.25) !important;
+        box-shadow: none !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-testid="stChatInput"]:hover,
+    [data-testid="stChatInput"]:focus-within,
+    [data-testid="stChatInput"] > div:hover,
+    [data-testid="stChatInput"] > div:focus-within {
+        border-color: #9CA3AF !important;
+        box-shadow: 0 0 12px rgba(156, 163, 175, 0.28) !important;
     }
     [data-testid="stChatInput"] textarea {
         font-size: 1.15rem !important;
         color: #FFFFFF !important;
+    }
+    [data-testid="stChatInput"] textarea:focus,
+    [data-testid="stChatInput"] textarea:focus-visible {
+        outline: none !important;
     }
 </style>
 """,
@@ -453,6 +505,11 @@ def _handle_bridge_events(bridge_result) -> None:
                     _activate_google_session(restored_user)
                 st.rerun()
 
+        # Sign-out / session end detected from auth bridge state
+        elif active_user is not None and not auth_state.get("isAuthenticated"):
+            _clear_workspace_session_state()
+            st.rerun()
+
         # Silent ID token refresh while staying in the same Google session
         elif (
             active_user is not None
@@ -476,26 +533,26 @@ def render_login_screen() -> None:
 
     with col_login:
         st.markdown("<br><br>", unsafe_allow_html=True)
-        st.markdown(
-            """
-            <div class="login-card">
-                <h3 style="margin-top: 0; color: #FF8A65;">Enter Workspace</h3>
-                <p style="color: #FFE0B2; font-size: 1rem; margin-bottom: 18px;">
-                    Sign in with Google to save your subjects, AI chats & checklists across devices, or start immediately in Guest Mode.
-                </p>
-            """,
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            st.markdown(
+                """
+                <div class="login-card-header">
+                    <h3 style="margin-top: 0; color: #FF8A65;">Enter Workspace</h3>
+                    <p style="color: #FFE0B2; font-size: 1rem; margin-bottom: 0;">
+                        Sign in with Google to save your subjects, AI chats & checklists across devices, or start immediately in Guest Mode.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
-        bridge_result = mount_auth_bridge(
-            mode="login",
-            firebase_config=firebase_config,
-            clear_guest_nonce=st.session_state.clear_guest_nonce,
-            pending_signout_nonce=st.session_state.pending_signout_nonce,
-        )
-        _handle_bridge_events(bridge_result)
-
-        st.markdown("</div>", unsafe_allow_html=True)
+            bridge_result = mount_auth_bridge(
+                mode="login",
+                firebase_config=firebase_config,
+                clear_guest_nonce=st.session_state.clear_guest_nonce,
+                pending_signout_nonce=st.session_state.pending_signout_nonce,
+            )
+            _handle_bridge_events(bridge_result)
 
 
 if st.session_state.user_session is None:
@@ -522,12 +579,10 @@ if bg_base64:
 # 7. Top Navigation Bar with Active User Profile Badge & Sign Out
 nav_left, nav_right = st.columns([1.4, 2.2])
 with nav_left:
-    mode_badge = "Guest Session (Local Only)" if active_user.is_guest else "Google Cloud Sync"
     st.markdown(
-        f"""
+        """
         <div class="nav-brand" style="padding: 8px 4px;">
             <span>ExamBuddy</span>
-            <span class="nav-mode-pill">{mode_badge}</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -732,7 +787,7 @@ with st.sidebar:
     if (uploaded_syllabus or uploaded_papers) and (
         not current_data["syllabus_refs"] and not current_data["paper_refs"]
     ):
-        if st.button("⚡ Process & Index Documents", width="stretch"):
+        if st.button("Process & Index Documents", width="stretch"):
             with st.spinner("Processing documents & images..."):
                 try:
                     if uploaded_syllabus:
@@ -776,10 +831,10 @@ with header_right:
 # 12. Interactive Tabs Workspace
 tab_chat, tab_presets, tab_checklist, tab_export = st.tabs(
     [
-        "💬 Chat & Solutions",
-        "⚡ One-Click Generator",
-        "✅ Revision Checklist",
-        "📥 Export Study Guide",
+        "Chat & Solutions",
+        "One-Click Generator",
+        "Revision Checklist",
+        "Export Study Guide",
     ]
 )
 
@@ -833,10 +888,10 @@ with tab_chat:
     st.markdown("##### Quick Action Presets")
     c1, c2 = st.columns(2)
     with c1:
-        if st.button("📊 Full Trend Report", width="stretch"):
+        if st.button("Full Trend Report", width="stretch"):
             run_gemini_query("Generate a full Module-wise Weightage table, repeated theorems, and exam priorities.")
     with c2:
-        if st.button("🔍 Syllabus Audit", width="stretch"):
+        if st.button("Syllabus Audit", width="stretch"):
             run_gemini_query("Compare syllabus units against the question papers and list overlooked vs heavily tested units.")
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -862,7 +917,7 @@ with tab_presets:
         st.markdown(
             """
         <div class="interactive-card">
-            <h4>💡 High-Yield Formula & Derivations Sheet</h4>
+            <h4>High-Yield Formula & Derivations Sheet</h4>
             <p style="color: #FFE0B2; font-size: 1rem;">Extracts and organizes all key formulas, proofs, and definitions.</p>
         </div>
         """,
@@ -877,7 +932,7 @@ with tab_presets:
         st.markdown(
             """
         <div class="interactive-card">
-            <h4>⚡ 3-Mark Quick Review Questions</h4>
+            <h4>3-Mark Quick Review Questions</h4>
             <p style="color: #FFE0B2; font-size: 1rem;">Generates short concept-testing questions with step-by-step answers.</p>
         </div>
         """,
@@ -930,7 +985,7 @@ with tab_export:
         chat_text_export += f"{prefix}\n\n{msg['text']}\n\n---\n\n"
 
     st.download_button(
-        label="📥 Download Study Guide (.md)",
+        label="Download Study Guide (.md)",
         data=chat_text_export,
         file_name=f"{current_subj}_Study_Guide.md",
         mime="text/markdown",

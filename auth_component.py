@@ -70,8 +70,8 @@ _AUTH_COMPONENT_CSS = """
     font-size: 1rem;
     font-weight: 650;
     cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1.5px solid transparent;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    border: 1.5px solid #4B5563;
     text-decoration: none;
     line-height: 1.25;
 }
@@ -81,30 +81,37 @@ _AUTH_COMPONENT_CSS = """
     cursor: not-allowed;
 }
 
+.eb-btn:focus,
+.eb-btn:focus-visible {
+    border-color: #9CA3AF;
+    box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.35);
+    outline: none;
+}
+
 .eb-btn-google {
     background: #ffffff;
     color: #1f1f1f;
-    border-color: #dadce0;
+    border-color: #4B5563;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .eb-btn-google:hover:not(:disabled) {
     background: #f8f9fa;
-    border-color: #ff7043;
-    box-shadow: 0 4px 16px rgba(255, 112, 67, 0.3);
+    border-color: #9CA3AF;
+    box-shadow: 0 4px 16px rgba(156, 163, 175, 0.3);
     transform: translateY(-1px);
 }
 
 .eb-btn-guest {
     background: rgba(52, 52, 56, 0.95);
     color: #ffffff;
-    border-color: #ff7043;
+    border-color: #4B5563;
 }
 
 .eb-btn-guest:hover:not(:disabled) {
-    background: #ff5722;
-    border-color: #ff8a65;
-    box-shadow: 0 0 18px rgba(255, 87, 34, 0.45);
+    background: rgba(75, 85, 99, 0.45);
+    border-color: #9CA3AF;
+    box-shadow: 0 0 14px rgba(156, 163, 175, 0.28);
 }
 
 .eb-divider {
@@ -161,15 +168,24 @@ _AUTH_COMPONENT_CSS = """
     align-items: center;
     gap: 10px;
     background: rgba(45, 45, 49, 0.92);
-    border: 1.5px solid #43434a;
+    border: 1.5px solid #4B5563;
     border-radius: 999px;
     padding: 5px 14px 5px 6px;
     max-width: 100%;
+    transition: border-color 0.2s ease;
+}
+
+.eb-profile-pill:hover {
+    border-color: #9CA3AF;
 }
 
 .eb-profile-pill.is-guest {
-    border-color: rgba(255, 183, 77, 0.55);
+    border-color: #4B5563;
     background: rgba(52, 46, 38, 0.9);
+}
+
+.eb-profile-pill.is-guest:hover {
+    border-color: #9CA3AF;
 }
 
 .eb-avatar {
@@ -237,8 +253,8 @@ _AUTH_COMPONENT_CSS = """
     font-size: 0.88rem;
     font-weight: 650;
     cursor: pointer;
-    border: 1.5px solid #ff7043;
-    transition: all 0.2s ease;
+    border: 1.5px solid #4B5563;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     white-space: nowrap;
 }
 
@@ -247,27 +263,35 @@ _AUTH_COMPONENT_CSS = """
     cursor: not-allowed;
 }
 
+.eb-nav-btn:focus,
+.eb-nav-btn:focus-visible {
+    border-color: #9CA3AF;
+    box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.35);
+    outline: none;
+}
+
 .eb-nav-btn-upgrade {
     background: #ffffff;
     color: #1f1f1f;
-    border-color: #dadce0;
+    border-color: #4B5563;
 }
 
 .eb-nav-btn-upgrade:hover:not(:disabled) {
     background: #f8f9fa;
-    border-color: #ff7043;
-    box-shadow: 0 2px 12px rgba(255, 112, 67, 0.35);
+    border-color: #9CA3AF;
+    box-shadow: 0 2px 12px rgba(156, 163, 175, 0.3);
 }
 
 .eb-nav-btn-signout {
     background: rgba(52, 52, 56, 0.95);
     color: #ffffff;
-    border-color: #ff7043;
+    border-color: #4B5563;
 }
 
 .eb-nav-btn-signout:hover:not(:disabled) {
-    background: #ff5722;
-    border-color: #ff8a65;
+    background: rgba(75, 85, 99, 0.45);
+    border-color: #9CA3AF;
+    box-shadow: 0 0 12px rgba(156, 163, 175, 0.25);
 }
 
 .eb-nav-error {
@@ -666,15 +690,16 @@ async function handleSignOut() {
     }
 
     rt.currentFirebaseUser = null;
+    rt.lastGuestSyncVersion = -1;
     rt.inFlight = false;
     rt.inFlightLabel = "";
 
     const snap = await buildSnapshotFromUser(null);
-    emitAuthState(snap);
     emitAction({
         type: "signout",
         nonce: Date.now(),
     });
+    emitAuthState(snap);
     if (rt.renderFn) rt.renderFn();
 }
 
